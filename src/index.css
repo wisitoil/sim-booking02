@@ -1,0 +1,214 @@
+@import url("https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+==========================================================================
+【AI HANDOVER NOTE】
+1. DESIGN PHILOSOPHY:
+   - Racing Dashboard Aesthetic: Inspired by Formula 1 telemetry displays and racing HUDs with high-contrast information hierarchy
+   - Neon-Noir Futurism: Dark carbon fiber base with vibrant neon accents (red/orange) creating energy and speed sensation
+   - Performance-First UI: Every element designed for quick scanning and instant action, mimicking pit crew efficiency
+   - Thai Language Optimization: Rajdhani provides excellent Thai script rendering with racing-inspired geometric letterforms
+
+2. TYPOGRAPHY:
+   - Rajdhani (Sans): Angular, condensed geometric sans-serif perfect for racing aesthetics. Excellent Thai language support with sharp, technical feel
+   - Orbitron (Display): Used for headings, booking IDs, and numerical data - evokes digital racing displays and speedometers
+   - JetBrains Mono: For booking codes, timestamps, and technical specifications with monospaced precision
+   - Noto Sans Thai: Fallback ensuring perfect Thai script rendering across all weights
+
+3. COLOR SYSTEM:
+   - Brand Primary (Racing Red): Hue 15° - aggressive racing red inspired by Ferrari and championship flags, high energy
+   - Accent (Neon Orange): Hue 35° - hot orange for CTAs and active states, simulating brake disc glow
+   - Background: Deep carbon black (L: 0.12) with subtle blue undertone (H: 240°) for depth
+   - Neon Ring: Vibrant cyan-blue (H: 200°) for focus states, mimicking racing telemetry highlights
+   - Success: Green flag color (H: 145°) for confirmed bookings
+   - Warning: Yellow flag (H: 50°) for time slot warnings
+   - Destructive: Red flag (H: 10°) for cancellations
+
+4. USAGE GUIDE:
+   - Layout: Dashboard full-width with Bento-style simulator pod cards, each with rim-light effects
+   - Special Effects: Use backdrop-blur on booking modals, subtle scan-line animations on cards, neon glow on hover states
+   - Carbon Fiber: Apply via CSS patterns on card backgrounds with --muted as base
+   - Typography Scale: Use Orbitron at 900 weight for booking IDs and lap times, Rajdhani for all UI text
+   - Animations: Fast (150-200ms) transitions for racing feel, pulse effects on availability indicators
+   - Sidebar: Dark with red accent stripe, displaying current bookings and quick stats
+   - Data Visualization: Use chart colors for session analytics (lap times, popular slots) with neon gradient overlays
+==========================================================================
+*/
+
+:root {
+  /* Typography */
+  --font-sans: Rajdhani, 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+  
+  /* Radius */
+  --radius: 0.5rem;
+
+  /* Core UI Tokens */
+  --background: oklch(0.98 0.005 240);
+  --foreground: oklch(0.15 0.02 240);
+  --card: oklch(0.96 0.008 240);
+  --card-foreground: oklch(0.18 0.02 240);
+  --popover: oklch(0.99 0.003 240);
+  --popover-foreground: oklch(0.15 0.02 240);
+  --primary: oklch(0.52 0.24 15);
+  --primary-foreground: oklch(0.98 0.01 15);
+  --secondary: oklch(0.88 0.015 240);
+  --secondary-foreground: oklch(0.22 0.02 240);
+  --muted: oklch(0.92 0.01 240);
+  --muted-foreground: oklch(0.48 0.015 240);
+  --accent: oklch(0.62 0.22 35);
+  --accent-foreground: oklch(0.98 0.01 35);
+  --destructive: oklch(0.55 0.25 10);
+  --destructive-foreground: oklch(0.98 0.01 10);
+  --border: oklch(0.85 0.012 240);
+  --input: oklch(0.82 0.015 240);
+  --ring: oklch(0.58 0.20 200);
+  
+  /* Chart Tokens */
+  --chart-1: oklch(0.55 0.24 15);
+  --chart-2: oklch(0.62 0.22 35);
+  --chart-3: oklch(0.58 0.20 200);
+  --chart-4: oklch(0.52 0.18 280);
+  --chart-5: oklch(0.48 0.16 145);
+  
+  /* Sidebar Tokens */
+  --sidebar: oklch(0.94 0.008 240);
+  --sidebar-foreground: oklch(0.20 0.02 240);
+  --sidebar-primary: oklch(0.52 0.24 15);
+  --sidebar-primary-foreground: oklch(0.98 0.01 15);
+  --sidebar-accent: oklch(0.62 0.22 35);
+  --sidebar-accent-foreground: oklch(0.98 0.01 35);
+  --sidebar-border: oklch(0.82 0.015 240);
+  --sidebar-ring: oklch(0.58 0.20 200);
+}
+
+.dark {
+  --background: oklch(0.12 0.015 240);
+  --foreground: oklch(0.92 0.01 240);
+  --card: oklch(0.16 0.018 240);
+  --card-foreground: oklch(0.90 0.012 240);
+  --popover: oklch(0.14 0.016 240);
+  --popover-foreground: oklch(0.92 0.01 240);
+  --primary: oklch(0.58 0.26 15);
+  --primary-foreground: oklch(0.98 0.005 15);
+  --secondary: oklch(0.22 0.025 240);
+  --secondary-foreground: oklch(0.88 0.012 240);
+  --muted: oklch(0.20 0.022 240);
+  --muted-foreground: oklch(0.62 0.015 240);
+  --accent: oklch(0.68 0.24 35);
+  --accent-foreground: oklch(0.12 0.015 35);
+  --destructive: oklch(0.60 0.27 10);
+  --destructive-foreground: oklch(0.98 0.005 10);
+  --border: oklch(0.28 0.025 240);
+  --input: oklch(0.25 0.023 240);
+  --ring: oklch(0.65 0.22 200);
+  
+  /* Chart Tokens */
+  --chart-1: oklch(0.62 0.26 15);
+  --chart-2: oklch(0.68 0.24 35);
+  --chart-3: oklch(0.65 0.22 200);
+  --chart-4: oklch(0.60 0.20 280);
+  --chart-5: oklch(0.58 0.18 145);
+  
+  /* Sidebar Tokens */
+  --sidebar: oklch(0.10 0.018 240);
+  --sidebar-foreground: oklch(0.88 0.012 240);
+  --sidebar-primary: oklch(0.58 0.26 15);
+  --sidebar-primary-foreground: oklch(0.98 0.005 15);
+  --sidebar-accent: oklch(0.68 0.24 35);
+  --sidebar-accent-foreground: oklch(0.12 0.015 35);
+  --sidebar-border: oklch(0.24 0.024 240);
+  --sidebar-ring: oklch(0.65 0.22 200);
+}
+
+@theme inline {
+  /* Shadcn Core Mapping */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Charts Mapping */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar Mapping */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Typography */
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  /* Radius */
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply scroll-smooth antialiased;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans min-h-screen;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  code, pre {
+    @apply font-mono;
+  }
+
+  ::selection {
+    @apply bg-primary/20 text-primary;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/20 rounded-full hover:bg-muted-foreground/40;
+  }
+}
